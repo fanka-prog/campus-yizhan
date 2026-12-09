@@ -1007,7 +1007,7 @@ const store = {
   set(k,v){ try{ localStorage.setItem('m_'+k, JSON.stringify(v)); }catch(e){} }
 };
 const S = {
-  fav:new Set(store.get('fav',[])),
+  fav:new Set(store.get('fav',['a5'])),
   beans:store.get('beans',1280),
   signed:store.get('signed',false),
   orders:store.get('orders',[]),
