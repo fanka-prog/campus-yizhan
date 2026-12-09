@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#ffffff">
+<title>校园易栈 · 低保真线框</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{
+  font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+  color:#2B2B2B;background:#EDEDED;
+}
+:root{
+  --ink:#2B2B2B;--ink-2:#6B6B6B;--ink-3:#A3A3A3;
+  --line:#C9C9C9;--line-2:#E2E2E2;--bg:#FFFFFF;--fill:#F4F4F4;
+  --appbar:52px;--tab:58px;--pad:14px;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+
+.screen{max-width:520px;margin:0 auto;min-height:100%;background:var(--bg);
+  display:flex;flex-direction:column;position:relative;
+  border-left:1px solid #E6E6E6;border-right:1px solid #E6E6E6}
+.view{flex:1;padding-bottom:calc(var(--tab) + 10px + env(safe-area-inset-bottom))}
+.view.nobar{padding-bottom:0}
+
+/* 顶栏 */
+.appbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;
+  height:calc(var(--appbar) + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--pad) 0;
+  background:#fff;border-bottom:1px solid var(--line-2)}
+.appbar .back{width:28px;height:28px;border:1px solid var(--line);border-radius:6px;
+  display:grid;place-items:center;font-size:13px;color:var(--ink-2);flex:none}
+.appbar h1{font-size:15px;font-weight:600;margin:0;letter-spacing:.01em}
+.appbar .r{margin-left:auto;display:flex;gap:8px;align-items:center}
+.tag-s{font-size:10px;color:var(--ink-3);border:1px dashed var(--line);border-radius:4px;padding:1px 5px}
+
+/* 通用件 */
+.pad{padding:0 var(--pad)}
+.sec{margin-top:16px}
+.sec-h{display:flex;align-items:baseline;gap:8px;padding:0 var(--pad);margin-bottom:8px}
+.sec-h b{font-size:14px;font-weight:600}
+.sec-h span{font-size:11px;color:var(--ink-3)}
+.sec-h .more{margin-left:auto;font-size:11px;color:var(--ink-2);text-decoration:underline}
+
+.bar{background:var(--fill);border-radius:4px}
+.bar.t{height:12px}
+.bar.m{height:10px}
+.bar.s{height:8px}
+
+.btn{display:flex;align-items:center;justify-content:center;height:44px;border:1.5px solid var(--ink);
+  border-radius:8px;font-size:14px;font-weight:600;background:#fff}
+.btn.solid{background:var(--ink);color:#fff}
+.btn.ghost{border-color:var(--line);color:var(--ink-2);font-weight:400}
+.btn.sm{height:32px;font-size:12px;padding:0 12px;border-radius:6px;border-width:1px}
+
+.row{display:flex;gap:8px;align-items:center}
+.box{border:1px solid var(--line);border-radius:8px;background:#fff}
+.dash{border:1px dashed var(--line)}
+
+/* 图片占位 */
+.ph{position:relative;background:
+  linear-gradient(to top right,transparent calc(50% - .6px),var(--line-2) 50%,transparent calc(50% + .6px)),
+  linear-gradient(to bottom right,transparent calc(50% - .6px),var(--line-2) 50%,transparent calc(50% + .6px)),
+  #FAFAFA;
+  border:1px solid var(--line);border-radius:8px;display:grid;place-items:center;overflow:hidden}
+.ph em{font-style:normal;font-size:10px;color:var(--ink-3);background:#fff;padding:1px 6px;border:1px solid var(--line-2);border-radius:3px}
+
+/* 首页 */
+.loc{display:flex;align-items:center;gap:8px;padding:12px var(--pad) 0}
+.loc .b{width:14px;height:14px;border:1.5px solid var(--ink);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
+.loc b{font-size:13px;font-weight:600}
+.loc span{font-size:11px;color:var(--ink-3)}
+.hero{padding:10px var(--pad) 0}
+.hero h2{margin:0;font-size:20px;line-height:1.3;font-weight:600}
+.hero p{margin:6px 0 0;font-size:11px;color:var(--ink-3)}
+.search{display:flex;align-items:center;gap:8px;height:40px;border:1px solid var(--line);border-radius:20px;
+  padding:0 12px;margin:12px var(--pad) 0;color:var(--ink-3);font-size:13px;background:#fff}
+.search .i{width:12px;height:12px;border:1.5px solid var(--ink-3);border-radius:50%;position:relative}
+.search .i::after{content:'';position:absolute;right:-4px;bottom:-3px;width:6px;height:1.5px;background:var(--ink-3);transform:rotate(45deg)}
+.search .scan{margin-left:auto;font-size:10px;border:1px solid var(--line);border-radius:4px;padding:2px 6px}
+.msgbar{margin:10px var(--pad) 0;border:1px solid var(--line);border-radius:8px;padding:10px 12px;
+  display:flex;gap:10px;align-items:center}
+.msgbar .dot{width:6px;height:6px;border-radius:50%;background:var(--ink);flex:none}
+.msgbar .tx{flex:1;min-width:0}
+.msgbar .tx b{display:block;font-size:12px;font-weight:600}
+.msgbar .tx span{display:block;font-size:11px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px var(--pad) 0}
+.mod{border:1px solid var(--line);border-radius:8px;padding:12px 6px;text-align:center}
+.mod .ic{width:26px;height:26px;border:1px solid var(--line);border-radius:6px;margin:0 auto 6px;background:var(--fill)}
+.mod b{display:block;font-size:12px;font-weight:600}
+.mod span{font-size:10px;color:var(--ink-3)}
+
+/* 商品卡 */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 var(--pad)}
+.card{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.card .ph{height:118px;border:0;border-bottom:1px solid var(--line-2);border-radius:0}
+.card .bd{padding:8px 9px 9px}
+.card .t1{height:11px;background:var(--fill);border-radius:3px;margin-bottom:5px}
+.card .t2{height:11px;background:var(--fill);border-radius:3px;width:62%;margin-bottom:7px}
+.card .pr{display:flex;align-items:baseline;gap:6px}
+.card .pr b{font-size:15px;font-weight:700}
+.card .pr span{font-size:10px;color:var(--ink-3)}
+.card .loc2{font-size:10px;color:var(--ink-3);margin-top:5px;display:flex;gap:5px;align-items:center}
+
+/* 列表行 */
+.list{border-top:1px solid var(--line-2)}
+.li{display:flex;gap:10px;align-items:center;padding:12px var(--pad);border-bottom:1px solid var(--line-2)}
+.li .av{width:36px;height:36px;border-radius:6px;border:1px solid var(--line);background:var(--fill);flex:none}
+.li .tx{flex:1;min-width:0}
+.li .tx b{display:block;font-size:13px;font-weight:600}
+.li .tx span{display:block;font-size:11px;color:var(--ink-3)}
+.li .go{color:var(--ink-3);font-size:12px}
+.li .num{font-size:12px;color:var(--ink-2)}
+
+/* 筛选 / 分段 */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px var(--pad);scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);border-radius:14px;padding:5px 12px;font-size:12px;color:var(--ink-2);white-space:nowrap}
+.chip.on{border-color:var(--ink);color:var(--ink);font-weight:600;background:var(--fill)}
+.seg{display:flex;margin:10px var(--pad);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;height:34px;font-size:12px;color:var(--ink-2);border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button.on{background:var(--fill);color:var(--ink);font-weight:600}
+.sortbar{display:flex;align-items:center;gap:10px;padding:8px var(--pad);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);font-size:11px;color:var(--ink-2)}
+.sortbar b{font-size:11px;color:var(--ink)}
+.sortbar .s{margin-left:auto;display:flex;gap:10px}
+.sortbar .s i{font-style:normal;color:var(--ink-3)}
+.sortbar .s i.on{color:var(--ink);font-weight:600}
+
+/* 详情 */
+.dph{height:210px;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.dprice{padding:12px var(--pad) 0;display:flex;align-items:baseline;gap:8px}
+.dprice b{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.dprice s{font-size:11px;color:var(--ink-3)}
+.dprice .k{margin-left:auto;font-size:10px;border:1px dashed var(--line);border-radius:4px;padding:2px 6px;color:var(--ink-2)}
+.dtitle{padding:6px var(--pad) 0;font-size:15px;font-weight:600;line-height:1.4}
+.dmeta{padding:8px var(--pad) 0;display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--ink-3)}
+.desc{padding:12px var(--pad) 0;font-size:12px;color:var(--ink-2);line-height:1.7}
+.desc .l{height:9px;background:var(--fill);border-radius:3px;margin-bottom:6px}
+.desc .l:nth-child(2){width:88%}
+.desc .l:nth-child(3){width:54%}
+.kvbox{margin:12px var(--pad) 0;border:1px solid var(--line);border-radius:8px}
+.kvrow{display:flex;padding:9px 12px;border-bottom:1px solid var(--line-2);font-size:12px}
+.kvrow:last-child{border-bottom:0}
+.kvrow span:first-child{width:88px;color:var(--ink-3)}
+.kvrow span:last-child{color:var(--ink)}
+.range{padding:12px}
+.range .track{height:6px;background:var(--fill);border-radius:3px;position:relative;margin:14px 0 8px}
+.range .fill{position:absolute;top:0;bottom:0;left:28%;width:44%;background:#BFBFBF;border-radius:3px}
+.range .now{position:absolute;top:-4px;width:2px;height:14px;background:var(--ink);left:62%}
+.range .lb{display:flex;justify-content:space-between;font-size:10px;color:var(--ink-3)}
+.dbar{position:sticky;bottom:0;display:flex;gap:8px;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--line);background:#fff}
+.dbar .btn{flex:1}
+
+/* 聊天 */
+.chat-sub{display:flex;align-items:center;gap:10px;margin:10px var(--pad);padding:8px;border:1px solid var(--line);border-radius:8px}
+.chat-sub .ph{width:38px;height:38px;flex:none}
+.chat-sub .tx{flex:1;min-width:0;font-size:12px}
+.chat-sub .tx span{display:block;font-size:10px;color:var(--ink-3)}
+.chat-sub .go{font-size:11px;border:1px solid var(--line);border-radius:5px;padding:4px 8px;color:var(--ink-2)}
+.chat-body{padding:6px var(--pad) 0;display:flex;flex-direction:column;gap:10px}
+.bub{max-width:74%;padding:9px 11px;border-radius:10px;font-size:12.5px;line-height:1.55;border:1px solid var(--line)}
+.bub.l{align-self:flex-start;background:#fff;border-top-left-radius:3px}
+.bub.r{align-self:flex-end;background:var(--fill);border-top-right-radius:3px}
+.time{align-self:center;font-size:10px;color:var(--ink-3);margin:2px 0}
+.sys{align-self:center;font-size:11px;color:var(--ink-2);border:1px dashed var(--line);border-radius:5px;padding:4px 10px}
+.chat-foot{position:sticky;bottom:0;border-top:1px solid var(--line);background:#fff;
+  padding:8px var(--pad) calc(8px + env(safe-area-inset-bottom))}
+.quicks{display:flex;gap:6px;overflow-x:auto;margin-bottom:8px;scrollbar-width:none}
+.quicks::-webkit-scrollbar{display:none}
+.quicks span{flex:none;font-size:11px;border:1px solid var(--line);border-radius:12px;padding:4px 10px;color:var(--ink-2)}
+.inputrow{display:flex;gap:8px;align-items:center}
+.inputrow .inp{flex:1;height:38px;border:1px solid var(--line);border-radius:19px;display:flex;align-items:center;padding:0 12px;font-size:12px;color:var(--ink-3)}
+.inputrow .send{height:38px;padding:0 16px;border-radius:19px;background:var(--ink);color:#fff;font-size:12px;display:grid;place-items:center}
+
+/* 步骤 */
+.steps{display:flex;align-items:center;gap:6px;padding:12px var(--pad);border-bottom:1px solid var(--line-2)}
+.step{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink-3)}
+.step i{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:10px;font-style:normal}
+.step.on i{border-color:var(--ink);color:var(--ink);font-weight:700}
+.step.on{color:var(--ink);font-weight:600}
+.step .ln{width:14px;height:1px;background:var(--line)}
+
+/* 选项卡 */
+.opt{display:flex;gap:10px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:8px;margin:0 var(--pad) 8px}
+.opt.on{border-color:var(--ink);border-width:1.5px;background:var(--fill)}
+.opt .rd{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);flex:none}
+.opt.on .rd{border:4px solid var(--ink)}
+.opt .tx{flex:1}
+.opt .tx b{display:block;font-size:12.5px;font-weight:600}
+.opt .tx span{display:block;font-size:10.5px;color:var(--ink-3);margin-top:2px}
+.opt .rt{font-size:10px;color:var(--ink-3);text-align:right}
+
+/* 表单 */
+.fld{padding:12px var(--pad);border-bottom:1px solid var(--line-2)}
+.fld label{display:block;font-size:11px;color:var(--ink-3);margin-bottom:6px}
+.fld .inp{height:34px;border-bottom:1px solid var(--line);display:flex;align-items:center;font-size:13px;color:var(--ink-3)}
+.fld .ta{height:64px;border:1px solid var(--line);border-radius:6px;padding:8px;font-size:12px;color:var(--ink-3)}
+.upgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:12px var(--pad)}
+.upgrid .ph{aspect-ratio:1;height:auto}
+.upgrid .add{border:1px dashed var(--line);border-radius:8px;display:grid;place-items:center;font-size:18px;color:var(--ink-3);aspect-ratio:1}
+
+/* 我的 */
+.profile{display:flex;gap:12px;align-items:center;padding:14px var(--pad)}
+.profile .av{width:52px;height:52px;border-radius:10px;border:1px solid var(--line);background:var(--fill);display:grid;place-items:center;font-size:16px;color:var(--ink-3)}
+.profile .tx b{display:block;font-size:15px;font-weight:600}
+.profile .tx span{display:block;font-size:11px;color:var(--ink-3);margin-top:3px}
+.profile .btn{margin-left:auto}
+.stat4{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+.stat4 div{padding:12px 0;text-align:center;border-right:1px solid var(--line-2)}
+.stat4 div:last-child{border-right:0}
+.stat4 b{display:block;font-size:16px;font-weight:700}
+.stat4 span{font-size:10.5px;color:var(--ink-3)}
+
+/* tabbar */
+.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;z-index:30;
+  display:grid;grid-template-columns:repeat(5,1fr);height:calc(var(--tab) + env(safe-area-inset-bottom));
+  padding-bottom:env(safe-area-inset-bottom);background:#fff;border-top:1px solid var(--line)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;color:var(--ink-3)}
+.tabbar a i{width:18px;height:18px;border:1.5px solid var(--ink-3);border-radius:4px}
+.tabbar a.on{color:var(--ink);font-weight:600}
+.tabbar a.on i{border-color:var(--ink);background:var(--fill)}
+.tabbar a.plus i{border-radius:50%;width:24px;height:24px;display:grid;place-items:center;font-style:normal;font-size:14px;border-color:var(--ink);color:var(--ink)}
+.tabbar a.plus{color:var(--ink)}
+
+/* 说明条 */
+.note{margin:10px var(--pad);border:1px dashed var(--line);border-radius:6px;padding:8px 10px;font-size:10.5px;color:var(--ink-3);line-height:1.6}
+.empty{padding:40px var(--pad);text-align:center;color:var(--ink-3);font-size:12px}
+.empty .ic{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;margin:0 auto 10px;background:var(--fill)}
+</style>
+</head>
+<body>
+
+<div class="screen">
+  <div id="view" class="view"></div>
+  <nav id="tabbar" class="tabbar"></nav>
+</div>
+
+<script>
+/* 极简数据 */
+const ME = {n:'陈同学', school:'××大学', b:'3 号楼', loc:'508'};
+const ITEMS = [
+  {id:'a1', t:'高等数学 教材（上册）', p:22, o:56, cat:'教材', b:'3 号楼', time:'3 小时前'},
+  {id:'a2', t:'捷安特 ATX 山地车 27 速', p:380, o:899, cat:'出行', b:'5 号楼', time:'昨天'},
+  {id:'a3', t:'小米米家台灯 Pro', p:65, o:179, cat:'生活', b:'3 号楼', time:'2 天前'},
+  {id:'a4', t:'考研英语真题（近 10 年）', p:30, o:88, cat:'教材', b:'4 号楼', time:'4 天前'},
+  {id:'a5', t:'罗技 G102 游戏鼠标', p:55, o:129, cat:'数码', b:'3 号楼', time:'5 小时前'},
+  {id:'a6', t:'宿舍用小冰箱 45L', p:120, o:299, cat:'生活', b:'3 号楼', time:'昨天'}
+];
+const TABS = [
+  {k:'home', href:'#/', label:'首页'},
+  {k:'market', href:'#/market', label:'闲置'},
+  {k:'publish', href:'#/publish', label:'发布', plus:true},
+  {k:'msg', href:'#/messages', label:'消息'},
+  {k:'me', href:'#/me', label:'我的'}
+];
+
+const ph = (h, label='图') => `<div class="ph" style="height:${h}px"><em>${label}</em></div>`;
+const phBox = (label='图') => `<div class="ph"><em>${label}</em></div>`;
+const bars = (n=2) => Array.from({length:n}, (_,i)=>`<div class="bar ${i?'m':'t'}"></div>`).join('');
+
+function appbar(title, back){
+  return `<header class="appbar">
+    ${back?`<a class="back" href="${back}" aria-label="返回">‹</a>`:''}
+    <h1>${title}</h1>
+    <div class="r"><span class="tag-s">低保真</span></div>
+  </header>`;
+}
+function tab(k){
+  return TABS.map(t=>`<a href="${t.href}" class="${t.plus?'plus':''} ${t.k===k?'on':''}">
+    <i>${t.plus?'+':''}</i><span>${t.label}</span></a>`).join('');
+}
+function itemCard(i){
+  return `<a class="card" href="#/item/${i.id}">
+    ${ph(118, i.cat)}
+    <div class="bd">
+      <div class="t1"></div><div class="t2"></div>
+      <div class="pr"><b>¥${i.p}</b><span>原价 ${i.o}</span></div>
+      <div class="loc2"><span>${i.b}</span><span>·</span><span>${i.time}</span></div>
+    </div></a>`;
+}
+
+/* 页面 */
+const V = {};
+
+V.home = () => appbar('校园易栈','') + `
+<div class="loc"><span class="b"></span><b>${ME.b} ${ME.loc}</b><span>${ME.school} · 东校区</span></div>
+<div class="hero"><h2>你忙你的，<br>易栈帮你卖。</h2><p>本楼在售 4 件 · 最近 200m · 最远 800m</p></div>
+<div class="search"><span class="i"></span><span>搜教材 / 数码 / 台灯…</span><span class="scan">扫码</span></div>
+<div class="msgbar"><span class="dot"></span><div class="tx"><b>消息 · 买卖家沟通</b><span>王同学：行，这个价可以，今晚 7 点楼下？</span></div></div>
+<div class="mods">
+  <a class="mod" href="#/skill"><div class="ic"></div><b>技能互助</b><span>以物换技</span></a>
+  <a class="mod" href="#/consign"><div class="ic"></div><b>托管寄售</b><span>你只管卖</span></a>
+  <a class="mod" href="#/life"><div class="ic"></div><b>校园生活</b><span>课表啥的</span></a>
+</div>
+<div class="sec"><div class="sec-h"><b>本楼 · 300 米内</b><span>4 件</span><a class="more" href="#/market">全部</a></div>
+  <div class="grid">${ITEMS.slice(0,4).map(itemCard).join('')}</div></div>
+<div class="note">线框稿：只表达结构与层级，不做视觉。真实间距、圆角、字号以高保真稿为准。</div>
+`;
+
+V.market = () => appbar('闲置交易','#/') + `
+<div class="search" style="margin:10px var(--pad)"><span class="i"></span><span>搜商品 / 搜楼栋</span></div>
+<div class="chips"><span class="chip on">全部楼栋</span><span class="chip">3 号楼</span><span class="chip">5 号楼</span><span class="chip">东门</span></div>
+<div class="sortbar"><b>12 件在售</b><div class="s"><i class="on">离我最近</i><i>最新</i><i>价格</i></div></div>
+<div style="height:10px"></div>
+<div class="grid">${ITEMS.map(itemCard).join('')}</div>
+`;
+
+V.item = (id) => {
+  const i = ITEMS.find(x=>x.id===id) || ITEMS[0];
+  return appbar('商品详情','#/market') + `
+<div class="ph dph"><em>主图 · 1/3</em></div>
+<div class="dprice"><b>¥${i.p}</b><s>原价 ¥${i.o}</s><span class="k">可小刀 ¥8</span></div>
+<div class="dtitle">${i.t}</div>
+<div class="dmeta"><span>${i.b} · 距你 120m</span><span>${i.time}</span><span>收藏 12</span></div>
+<div class="kvbox">
+  <div class="kvrow"><span>成色</span><span>95 新 · 无划痕</span></div>
+  <div class="kvrow"><span>交易方式</span><span>当面交易 / 楼内自提</span></div>
+  <div class="kvrow"><span>卖家</span><span>李同学 · 实名 · 响应 95%</span></div>
+</div>
+<div class="kvbox" style="padding-bottom:0">
+  <div class="kvrow" style="border-bottom:0"><span style="width:auto;color:var(--ink);font-weight:600">同款成交价</span>
+    <span style="margin-left:auto;color:var(--ink-3);font-size:10px">近 30 天 7 笔</span></div>
+  <div class="range">
+    <div class="track"><span class="fill"></span><span class="now"></span></div>
+    <div class="lb"><span>¥312</span><span>本件 ¥${i.p}</span><span>¥428</span></div>
+  </div>
+</div>
+<div class="desc"><div class="l"></div><div class="l"></div><div class="l"></div></div>
+<div class="note">点击底部按钮进入预约面交；真实稿在此处还有 AI 代聊说明条。</div>
+<div class="dbar"><a class="btn ghost" href="#/chat/t1" style="flex:0 0 96px">聊一聊</a><a class="btn solid" href="#/booking/${i.id}">立即预约面交</a></div>
+`;
+};
+
+V.chat = () => appbar('聊一聊','#/item/a5') + `
+<div class="chat-sub"><div class="ph"><em></em></div>
+  <div class="tx"><b>罗技 G102 游戏鼠标</b><span>¥55 · 在售</span></div><a class="go" href="#/item/a5">看商品</a></div>
+<div class="chat-body">
+  <div class="time">今天 18:30</div>
+  <div class="bub l">你好，这个鼠标还在吗？</div>
+  <div class="bub r">在的，左右键都没连击，滚轮也正常。</div>
+  <div class="bub l">45 能出吗？</div>
+  <div class="sys">买家发起了砍价：¥45</div>
+  <div class="bub r">48 吧，今晚 7 点楼下交易可以吗？</div>
+  <div class="bub l">可以，我 7 点到。</div>
+</div>
+<div class="chat-foot">
+  <div class="quicks"><span>在的</span><span>这个价可以</span><span>约个时间</span><span>已预订</span></div>
+  <div class="inputrow"><div class="inp">说点什么…</div><div class="send">发送</div></div>
+</div>
+`;
+
+V.booking = (id) => appbar('预约面交','#/item/a2') + `
+<div class="steps">
+  <div class="step on"><i>1</i>时段</div><span class="ln"></span>
+  <div class="step"><i>2</i>地点</div><span class="ln"></span>
+  <div class="step"><i>3</i>预约码</div>
+</div>
+<div class="sec-h" style="margin-top:12px"><b>选择时段</b><span>今天</span></div>
+<div class="opt on"><span class="rd"></span><div class="tx"><b>今天 18:00 – 19:00</b><span>卖家在线 · 现在可约</span></div><span class="rt">推荐</span></div>
+<div class="opt"><span class="rd"></span><div class="tx"><b>今天 19:00 – 20:00</b><span>卖家在线</span></div></div>
+<div class="opt"><span class="rd"></span><div class="tx"><b>明天 12:00 – 13:00</b><span>午休时段</span></div></div>
+<div class="sec-h" style="margin-top:14px"><b>选择地点</b><span>按安全与便利排序</span></div>
+<div class="opt on"><span class="rd"></span><div class="tx"><b>5 号楼 一楼大厅</b><span>距你 420m · 有监控 · 人流大</span></div></div>
+<div class="opt"><span class="rd"></span><div class="tx"><b>东门 菜鸟驿站</b><span>距你 610m · 有监控</span></div></div>
+<div class="note">担保交易：见面确认后货款才结算给卖家；24 小时未确认自动打款。</div>
+<div class="dbar"><a class="btn solid" href="#/order/o1">确认预约 · 生成预约码</a></div>
+`;
+
+V.order = () => appbar('订单详情','#/me') + `
+<div class="kvbox" style="margin-top:12px">
+  <div class="kvrow"><span>状态</span><span>待面交 · 已生成预约码 8842</span></div>
+  <div class="kvrow"><span>商品</span><span>捷安特 ATX 山地车 27 速</span></div>
+  <div class="kvrow"><span>金额</span><span>¥380（担保中）</span></div>
+  <div class="kvrow"><span>时间</span><span>今天 18:00</span></div>
+  <div class="kvrow"><span>地点</span><span>5 号楼 一楼大厅</span></div>
+  <div class="kvrow"><span>订单号</span><span>O803891</span></div>
+</div>
+<div class="sec-h" style="margin-top:16px"><b>流程</b><span>3 / 4</span></div>
+<div class="list">
+  <div class="li"><span class="av"></span><div class="tx"><b>已下单</b><span>今天 14:02</span></div></div>
+  <div class="li"><span class="av"></span><div class="tx"><b>已预约面交</b><span>今天 14:05</span></div></div>
+  <div class="li"><span class="av"></span><div class="tx"><b>待确认收货</b><span>见面后由买家确认</span></div></div>
+  <div class="li"><span class="av"></span><div class="tx"><b>结算</b><span>确认后 T+1 打款给卖家</span></div></div>
+</div>
+<div class="dbar"><a class="btn solid" href="#/me">确认收货</a></div>
+`;
+
+V.publish = () => appbar('发布','#/') + `
+<div class="upgrid">${phBox('封面')}${phBox('图 2')}${phBox('图 3')}<div class="add">+</div></div>
+<div class="fld"><label>标题 *</label><div class="inp">例如：罗技 G102 游戏鼠标</div></div>
+<div class="fld"><label>价格 *</label><div class="inp">¥ 55</div></div>
+<div class="fld"><label>原价</label><div class="inp">¥ 129（选填）</div></div>
+<div class="fld"><label>分类</label><div class="inp">数码 / 教材 / 生活 / 出行</div></div>
+<div class="fld"><label>描述</label><div class="ta">说清楚成色、配件、出手原因</div></div>
+<div class="fld"><label>交易地点</label><div class="inp">3 号楼 508</div></div>
+<div class="note">勾选「同时交楼长托管寄售」会生成交寄单，平台代做验货、拍照、上架、沟通。</div>
+<div class="dbar"><a class="btn solid" href="#/me/posts">发布</a></div>
+`;
+
+V.consign = () => appbar('托管寄售','#/publish') + `
+<div class="steps">
+  <div class="step on"><i>1</i>交寄</div><span class="ln"></span>
+  <div class="step"><i>2</i>验货</div><span class="ln"></span>
+  <div class="step"><i>3</i>上架</div><span class="ln"></span>
+  <div class="step"><i>4</i>结算</div>
+</div>
+<div class="sec-h" style="margin-top:12px"><b>选择交寄点</b></div>
+<div class="opt on"><span class="rd"></span><div class="tx"><b>3 号楼 · 楼长 张同学</b><span>晚 18:00–22:00 · 距你 0m</span></div></div>
+<div class="opt"><span class="rd"></span><div class="tx"><b>东门 菜鸟驿站</b><span>09:00–21:00 · 距你 610m</span></div></div>
+<div class="fld"><label>寄售商品 *</label><div class="inp">从在售商品里选，或新建一件</div></div>
+<div class="fld"><label>期望到手价</label><div class="inp">¥ 58</div></div>
+<div class="note">你不需要做任何事：验货、拍照、写文案、上架、沟通、发货都由平台完成，售出后 T+1 结算。</div>
+<div class="dbar"><a class="btn solid" href="#/me">生成交寄单</a></div>
+`;
+
+V.me = () => appbar('我的','') + `
+<div class="profile"><div class="av">陈</div>
+  <div class="tx"><b>陈同学</b><span>已实名 · ${ME.school} 计算机学院<br>${ME.b} ${ME.loc}</span></div>
+  <a class="btn sm ghost" href="#/credit">信用 98%</a></div>
+<div class="stat4">
+  <div><b>2</b><span>在售</span></div><div><b>2</b><span>寄售中</span></div>
+  <div><b>1</b><span>收藏</span></div><div><b>1280</b><span>易豆</span></div>
+</div>
+<div class="sec-h" style="margin-top:14px"><b>我的交易</b><span>4 件在流转</span></div>
+<div class="list">
+  <a class="li" href="#/posts"><span class="av"></span><div class="tx"><b>我的发布</b><span>在售 2 · 已售 1 · 下架 1</span></div><span class="num">4</span><span class="go">›</span></a>
+  <a class="li" href="#/consign-detail"><span class="av"></span><div class="tx"><b>寄售中</b><span>验货 1 · 上架 1</span></div><span class="num">2</span><span class="go">›</span></a>
+  <a class="li" href="#/fav"><span class="av"></span><div class="tx"><b>我的收藏</b><span>1 件在售</span></div><span class="num">1</span><span class="go">›</span></a>
+  <a class="li" href="#/order/o1"><span class="av"></span><div class="tx"><b>我的订单</b><span>1 单待面交</span></div><span class="num">1</span><span class="go">›</span></a>
+</div>
+<div class="sec-h" style="margin-top:14px"><b>设置</b></div>
+<div class="list">
+  <div class="li"><div class="tx"><b>提醒通道</b><span>App / 微信 / 短信 / QQ</span></div><span class="go">›</span></div>
+  <div class="li"><div class="tx"><b>实名与信用</b><span>已实名 · 信用 98%</span></div><span class="go">›</span></div>
+  <div class="li"><div class="tx"><b>易豆</b><span>1280 · 可换擦亮次数</span></div><span class="go">›</span></div>
+</div>
+`;
+
+V.posts = () => appbar('我的发布','#/me') + `
+<div class="seg"><button class="on">在售 2</button><button>已售出 1</button><button>已下架 1</button></div>
+<div class="kvbox" style="margin:0 var(--pad) 10px">
+  <div class="kvrow"><span>总浏览</span><span>575</span><span style="margin-left:24px;width:auto;color:var(--ink-3)">总收藏</span><span style="margin-left:8px">19</span></div>
+</div>
+<div class="note">在售商品每天可擦亮 1 次，曝光 +30%。</div>
+<div style="padding:0 var(--pad) 12px">
+  ${[ITEMS[4], ITEMS[2]].map(i=>`
+  <div class="card" style="margin-bottom:10px">
+    <div style="display:flex;gap:10px;padding:10px">
+      <div class="ph" style="width:78px;height:78px;flex:none"><em>${i.cat}</em></div>
+      <div style="flex:1">
+        <div style="font-size:13px;font-weight:600">${i.t}</div>
+        <div style="font-size:11px;color:var(--ink-3);margin:4px 0 8px">¥${i.p} · 浏览 186 · 收藏 5</div>
+        <div class="row"><span class="btn sm">擦亮</span><span class="btn sm">编辑</span><span class="btn sm">转寄售</span><span class="btn sm">下架</span></div>
+      </div>
+    </div>
+  </div>`).join('')}
+</div>
+`;
+
+V.consignDetail = () => appbar('寄售详情','#/me/consign') + `
+<div class="kvbox" style="margin-top:12px">
+  <div class="kvrow"><span>商品</span><span>小米台灯 Pro 护眼版</span></div>
+  <div class="kvrow"><span>单号</span><span>JS120801</span></div>
+  <div class="kvrow"><span>阶段</span><span>已验货 · 待上架</span></div>
+  <div class="kvrow"><span>到手价</span><span>¥58（售价 65 · 抽成 10%）</span></div>
+</div>
+<div class="sec-h" style="margin-top:16px"><b>流程</b><span>5 个节点</span></div>
+<div class="list">
+  <div class="li"><span class="av"></span><div class="tx"><b>已生成交寄单</b><span>12-08 19:20</span></div></div>
+  <div class="li"><span class="av"></span><div class="tx"><b>楼长已收货</b><span>12-08 21:05</span></div></div>
+  <div class="li"><span class="av"></span><div class="tx"><b>验货通过 · 95 新</b><span>12-09 09:30</span></div></div>
+  <div class="li"><span class="av"></span><div class="tx"><b>上架（待完成）</b><span>预计 12-09 12:00</span></div></div>
+  <div class="li"><span class="av"></span><div class="tx"><b>售出与结算</b><span>售出后 T+1</span></div></div>
+</div>
+<div class="note">寄售期间可以随时撤回；验货不通过会原样退回，运费平台承担。</div>
+<div class="dbar"><a class="btn ghost" href="#/item/a3">预览上架页</a><a class="btn solid" href="#/chat/t1">联系楼长</a></div>
+`;
+
+V.messages = () => appbar('消息','#/') + `
+<div class="seg"><button class="on">全部 5</button><button>未读 1</button><button>交易 4</button><button>系统 1</button></div>
+<div class="list">
+  <a class="li" href="#/chat/t1"><span class="av"></span><div class="tx"><b>系统通知</b><span>寄售单 JS120602 已售出</span></div><span class="num">3 小时前</span></a>
+  <a class="li" href="#/chat/t1"><span class="av"></span><div class="tx"><b>王同学</b><span>行，这个价可以，今晚 7 点楼下？</span></div><span class="num">18:31</span></a>
+  <a class="li" href="#/chat/t1"><span class="av"></span><div class="tx"><b>李同学</b><span>车还在，你要不要来看看</span></div><span class="num">昨天</span></a>
+  <a class="li" href="#/chat/t1"><span class="av"></span><div class="tx"><b>张同学</b><span>寄售的东西我收到啦</span></div><span class="num">12-08</span></a>
+  <a class="li" href="#/chat/t1"><span class="av"></span><div class="tx"><b>刘同学</b><span>谢谢，东西很好</span></div><span class="num">11-28</span></a>
+</div>
+<div class="sec-h" style="margin-top:14px"><b>消息设置</b></div>
+<div class="list">
+  <div class="li"><div class="tx"><b>提醒通道</b><span>App / 微信 / 短信 / QQ</span></div><span class="go">›</span></div>
+  <div class="li"><div class="tx"><b>免打扰</b><span>23:00 – 07:00</span></div><span class="go">›</span></div>
+</div>
+`;
+
+V.fav = () => appbar('我的收藏','#/me') + `
+<div class="sec-h" style="margin-top:12px"><b>收藏的闲置</b><span>1 件</span></div>
+<div class="grid">${itemCard(ITEMS[4])}</div>
+<div class="note">收藏页与闲置列表同构，复用同一张商品卡。</div>
+`;
+
+V.skill = () => appbar('技能互助','#/') + `
+<div class="chips"><span class="chip on">全部</span><span class="chip">电脑</span><span class="chip">辅导</span><span class="chip">跑腿</span></div>
+<div class="grid" style="grid-template-columns:1fr">
+  ${[['电脑清灰 + 装系统','30 分钟 · 以物换技','4.9'],['高数期末辅导','2 小时 · 以物换技','4.8'],['代取快递（东门）','按次 · 2 易豆','5.0']].map(([t,m,r])=>`
+  <div class="card" style="display:flex;gap:10px;padding:10px;align-items:center">
+    <div class="ph" style="width:56px;height:56px;flex:none"><em>技</em></div>
+    <div style="flex:1"><div style="font-size:13px;font-weight:600">${t}</div>
+      <div style="font-size:11px;color:var(--ink-3);margin-top:4px">${m}</div></div>
+    <div style="font-size:11px;color:var(--ink-2)">★ ${r}</div>
+  </div>`).join('')}
+</div>
+`;
+
+V.life = () => appbar('校园生活','#/') + `
+<div class="sec-h" style="margin-top:12px"><b>今日课表</b><span>周三</span></div>
+<div class="kvbox" style="margin:0 var(--pad)">
+  <div class="kvrow"><span>08:00</span><span>高等数学 A · A201</span></div>
+  <div class="kvrow"><span>10:00</span><span>数字电路 · B102</span></div>
+  <div class="kvrow"><span>14:00</span><span>大学物理实验 · C204</span></div>
+</div>
+<div class="mods" style="margin-top:14px">
+  <div class="mod"><div class="ic"></div><b>拼单</b><span>奶茶 / 快递</span></div>
+  <div class="mod"><div class="ic"></div><b>跑腿</b><span>2 易豆起</span></div>
+  <div class="mod"><div class="ic"></div><b>失物招领</b><span>3 条</span></div>
+</div>
+<div class="sec-h" style="margin-top:14px"><b>待办</b><span>按截止时间</span></div>
+<div class="list">
+  <div class="li"><div class="tx"><b>数字电路实验报告</b><span>距截止 2 天 · 紧急</span></div><span class="go">›</span></div>
+  <div class="li"><div class="tx"><b>英语作文 Unit 5</b><span>距截止 4 天</span></div><span class="go">›</span></div>
+</div>
+`;
+
+
+V.credit = () => appbar('信用与评价','#/me') + `
+<div class="kvbox" style="margin-top:12px">
+  <div class="kvrow"><span>信用分</span><span>98 / 100</span></div>
+  <div class="kvrow"><span>完成订单</span><span>23 单 · 完成率 96%</span></div>
+  <div class="kvrow"><span>响应速度</span><span>平均 12 分钟 · 95%</span></div>
+  <div class="kvrow"><span>实名</span><span>已通过（学号 + 校园网）</span></div>
+</div>
+<div class="sec-h" style="margin-top:16px"><b>近期评价</b><span>23 条</span></div>
+<div class="list">
+  <div class="li"><span class="av"></span><div class="tx"><b>王同学 · 5.0</b><span>东西和描述一致，约的时间很准时</span></div></div>
+  <div class="li"><span class="av"></span><div class="tx"><b>李同学 · 5.0</b><span>沟通干脆，付款快</span></div></div>
+  <div class="li"><span class="av"></span><div class="tx"><b>刘同学 · 4.0</b><span>稍微等了一会儿</span></div></div>
+</div>
+<div class="note">信用分由完成率、响应速度、评价与违约记录共同决定；低于 80 分会限制发布数量。</div>
+`;
+
+/* 路由 */
+const ROUTES = [
+  [/^\/?$/, 'home', 'home'],
+  [/^\/market$/, 'market', 'market'],
+  [/^\/item\/([^/]+)$/, 'item', 'home'],
+  [/^\/chat\/([^/]+)$/, 'chat', 'msg'],
+  [/^\/booking\/([^/]+)$/, 'booking', 'market'],
+  [/^\/order\/([^/]+)$/, 'order', 'me'],
+  [/^\/publish$/, 'publish', 'publish'],
+  [/^\/consign$/, 'consign', 'publish'],
+  [/^\/consign-detail$/, 'consignDetail', 'me'],
+  [/^\/me$/, 'me', 'me'],
+  [/^\/posts$/, 'posts', 'me'],
+  [/^\/messages$/, 'messages', 'msg'],
+  [/^\/fav$/, 'fav', 'me'],
+  [/^\/skill$/, 'skill', 'home'],
+  [/^\/life$/, 'life', 'home'],
+  [/^\/credit$/, 'credit', 'me']
+];
+
+function render(){
+  const raw = (location.hash || '#/').replace(/^#/, '') || '/';
+  let name = 'home', param = null, tabKey = 'home';
+  for(const [re, key, k] of ROUTES){
+    const m = raw.match(re);
+    if(m){ name = key; param = m[1]; tabKey = k; break; }
+  }
+  const fn = V[name];
+  document.getElementById('view').innerHTML = fn ? fn(param) : `<div class="empty"><div class="ic"></div>页面不存在</div>`;
+  document.getElementById('tabbar').innerHTML = tab(tabKey);
+  document.getElementById('view').scrollTop = 0;
+  window.scrollTo(0,0);
+}
+
+/* 顶栏返回按钮：兜底用 #/ */
+window.addEventListener('hashchange', render);
+document.addEventListener('click', e=>{
+  const a = e.target.closest('a[href^="#"]');
+  if(!a) return;
+  e.preventDefault();
+  const h = a.getAttribute('href');
+  if(location.hash === h) render(); else location.hash = h;
+});
+render();
+</script>
+</body>
+</html>
