@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>校园易栈 · 设计标注与评审稿</title>
+<style>
+:root{
+  --s:.62;
+  --bg:#15171A; --panel:#1B1E22; --panel-2:#22262B; --line:#2E333A;
+  --tx:#E7EAEE; --tx-2:#9AA3AE; --tx-3:#6C757F;
+  --brand:#FF5A2C; --ok:#22C55E;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--tx);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* 顶栏 */
+.top{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:16px;height:56px;padding:0 18px;
+  background:rgba(21,23,26,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.01em}
+.brand i{width:22px;height:22px;border-radius:7px;background:linear-gradient(145deg,#FF7A4D,#F0451F);display:grid;place-items:center;font-style:normal;font-size:12px;color:#fff}
+.brand small{display:block;font-size:11px;font-weight:500;color:var(--tx-3);margin-top:1px}
+.spacer{flex:1}
+.seg{display:flex;background:var(--panel-2);border-radius:9px;padding:3px;gap:2px}
+.seg button{padding:5px 11px;border-radius:7px;font-size:12.5px;color:var(--tx-2)}
+.seg button.on{background:#34393F;color:#fff}
+.zoom{display:flex;align-items:center;gap:2px;background:var(--panel-2);border-radius:9px;padding:3px}
+.zoom button{width:28px;height:26px;border-radius:7px;color:var(--tx-2);font-size:15px}
+.zoom button:hover{background:#34393F;color:#fff}
+.zoom span{min-width:44px;text-align:center;font-size:12px;color:var(--tx-2);font-variant-numeric:tabular-nums}
+.tbtn{padding:7px 13px;border-radius:9px;background:var(--panel-2);font-size:12.5px;color:var(--tx-2)}
+.tbtn:hover{background:#34393F;color:#fff}
+.tbtn.primary{background:var(--brand);color:#fff}
+.tbtn.primary:hover{background:#F0451F}
+
+/* 侧栏 */
+.rail{position:fixed;top:56px;bottom:0;left:0;width:236px;border-right:1px solid var(--line);
+  background:var(--panel);overflow:auto;padding:14px 10px 40px}
+.rail h4{margin:14px 8px 6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx-3)}
+.rail a.item{display:flex;gap:8px;align-items:baseline;padding:7px 9px;border-radius:8px;font-size:13px;color:var(--tx-2)}
+.rail a.item:hover{background:var(--panel-2);color:var(--tx)}
+.rail a.item.on{background:#2B3138;color:#fff}
+.rail a.item b{font-size:11px;color:var(--tx-3);font-weight:600;font-variant-numeric:tabular-nums}
+.rail .cnt{margin-left:auto;font-size:10.5px;color:var(--brand);background:rgba(255,90,44,.12);
+  padding:1px 6px;border-radius:20px}
+
+.main{margin-left:236px;padding:26px 26px 120px}
+.grp{margin-bottom:40px}
+.grp h2{font-size:15px;margin:0 0 14px;display:flex;align-items:center;gap:10px}
+.grp h2 span{font-size:12px;font-weight:400;color:var(--tx-3)}
+.row{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+.art{width:calc(var(--s) * 390px + 2px)}
+.art-hd{display:flex;align-items:baseline;gap:7px;margin-bottom:8px;font-size:12.5px}
+.art-hd b{color:var(--brand);font-variant-numeric:tabular-nums}
+.art-hd a{margin-left:auto;color:var(--tx-3);font-size:11.5px}
+.art-hd a:hover{color:var(--brand)}
+.frame{position:relative;width:calc(var(--s) * 390px);height:calc(var(--s) * 844px);
+  background:#fff;border-radius:calc(var(--s) * 26px);overflow:hidden;
+  box-shadow:0 0 0 1px rgba(255,255,255,.10),0 18px 40px -18px #000}
+.sc{width:390px;height:844px;transform:scale(var(--s));transform-origin:0 0}
+.sc iframe{width:390px;height:844px;border:0;display:block}
+.pins{position:absolute;inset:0;pointer-events:none}
+.pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;
+  background:#fff;color:#101318;font-size:11px;font-weight:800;display:grid;place-items:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.4),0 0 0 2px rgba(255,90,44,.9);pointer-events:auto;cursor:pointer;
+  transition:transform .15s}
+.pin:hover{transform:scale(1.18);z-index:5}
+.pin.on{background:var(--brand);color:#fff;transform:scale(1.18)}
+.cap{margin:9px 2px 0;font-size:11.5px;color:var(--tx-3);line-height:1.5}
+
+/* 弹层 */
+.pop{position:fixed;z-index:90;display:none;width:272px;background:#23282E;border:1px solid #363C44;
+  border-radius:12px;padding:13px 14px;box-shadow:0 24px 50px -18px #000;font-size:12.5px;line-height:1.6}
+.pop.on{display:block}
+.pop b{display:block;color:#fff;margin-bottom:5px;font-size:13px}
+.pop b i{font-style:normal;color:var(--brand);margin-right:6px}
+.pop p{margin:0;color:#B4BCC6}
+
+/* 评论 */
+.cm{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50% 50% 50% 2px;
+  background:var(--brand);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;
+  pointer-events:auto;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.5)}
+.cm.res{background:#4B5563;opacity:.6}
+.flash{animation:fl 1s ease 2}
+@keyframes fl{0%,100%{box-shadow:0 0 0 0 rgba(255,90,44,0)}50%{box-shadow:0 0 0 6px rgba(255,90,44,.55)}}
+.mask{position:absolute;inset:0;z-index:6;cursor:crosshair;display:none}
+body.mode-note .mask{display:block;cursor:help}
+body.mode-comment .mask{display:block}
+body.mode-inspect .mask{display:block;cursor:cell}
+
+/* 表单 */
+.cform{position:fixed;z-index:95;display:none;width:280px;background:#23282E;border:1px solid #363C44;
+  border-radius:12px;padding:12px;box-shadow:0 24px 50px -18px #000}
+.cform.on{display:block}
+.cform input,.cform textarea{width:100%;background:#1B1F24;border:1px solid #363C44;border-radius:8px;
+  color:#fff;padding:8px 10px;font:inherit;font-size:12.5px;margin-bottom:8px;resize:none}
+.cform textarea{height:74px}
+.cform .row2{display:flex;gap:8px;justify-content:flex-end}
+.cform button{padding:6px 12px;border-radius:8px;background:#34393F;font-size:12.5px}
+.cform button.go{background:var(--brand)}
+
+/* 面板内容 */
+.panel{margin-left:236px;padding:26px}
+.panel[hidden]{display:none}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+.card h3{margin:0 0 14px;font-size:14px}
+.tok{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.sw{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#1F2328}
+.sw i{display:block;height:54px}
+.sw div{padding:8px 10px;font-size:11.5px;color:var(--tx-2)}
+.sw div b{display:block;color:#fff;font-size:12px;font-weight:600;margin-bottom:2px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--tx-3);font-weight:500;font-size:11.5px}
+td code{background:#22262B;padding:1px 6px;border-radius:5px;font-size:11.5px;color:#FFB59C}
+.kv{display:flex;gap:10px;font-size:12.5px;padding:7px 0;border-bottom:1px solid var(--line)}
+.kv b{width:112px;color:var(--tx-3);font-weight:500}
+.kv span{color:var(--tx)}
+.cmt{display:flex;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.cmt .who{color:#fff;font-weight:600}
+.cmt .meta{color:var(--tx-3);font-size:11px}
+.cmt .body{color:var(--tx-2);margin-top:3px;line-height:1.55}
+.cmt button{font-size:11px;color:var(--tx-3);padding:2px 7px;border-radius:6px;background:#22262B}
+.cmt button:hover{color:#fff}
+.empty{color:var(--tx-3);font-size:12.5px;padding:10px 0}
+.hint{font-size:12px;color:var(--tx-3);line-height:1.7}
+
+@media (max-width:820px){
+  .top{height:auto;flex-wrap:wrap;padding:8px 12px;gap:8px}
+  .rail{position:static;width:auto;display:flex;overflow-x:auto;gap:2px;padding:8px 6px;
+    border-right:0;border-bottom:1px solid var(--line);top:auto}
+  .rail h4{display:none}
+  .rail a.item{white-space:nowrap;padding:6px 10px}
+  .main,.panel{margin-left:0;padding:16px 12px 90px}
+  .art{width:100%;max-width:calc(var(--s) * 390px)}
+  .row{gap:20px}
+  .pop,.cform{max-width:calc(100vw - 24px)}
+}
+</style>
+</head>
+<body class="mode-note">
+
+<div class="top">
+  <div class="brand"><i>易</i><div>校园易栈 · 设计标注稿<small>12 屏 · 36 处标注 · 可评论</small></div></div>
+  <div class="spacer"></div>
+  <div class="seg" id="modes">
+    <button data-mode="note" class="on">标注</button>
+    <button data-mode="comment">评论</button>
+    <button data-mode="inspect">检查</button>
+  </div>
+  <div class="zoom">
+    <button data-z="-">−</button><span id="zv">62%</span><button data-z="+">+</button>
+  </div>
+  <button class="tbtn" id="btnExport">导出意见</button>
+</div>
+
+<aside class="rail" id="rail"></aside>
+
+<main class="main" id="canvas"></main>
+<section class="panel" id="panel" hidden></section>
+
+<div class="pop" id="pop"></div>
+<div class="cform" id="cform">
+  <input id="cwho" placeholder="你的名字" autocomplete="off">
+  <textarea id="ctext" placeholder="写下你的意见（会记录在这个页面的这个位置）"></textarea>
+  <div class="row2"><button id="ccancel">取消</button><button class="go" id="csave">添加</button></div>
+</div>
+
+<script>
+/* ================= 数据 ================= */
+const ME = '陈同学';
+const SCREENS = [
+ {id:'home', no:'01', name:'首页 · 推荐流', route:'#/', group:'A · 浏览与决策',
+  cap:'首屏用「本楼在售 / 最近距离」替代算法推荐，把"离我多近"当第一信息。',
+  pins:[
+   {x:200,y:96, t:'定位条', d:'楼栋 + 宿舍号 + 学校三级。第一行回答"这和我距离多远"，而不是展示昵称和等级。'},
+   {x:200,y:240,t:'搜索框 · 48px', d:'大号输入区兼扫码入口，左右各留 16px；点击进入闲置页并自动聚焦。'},
+   {x:200,y:306,t:'消息聚合条', d:'把跨会话的未读压缩成一条，点一次直达会话；有未读时左侧显示红点与条数。'},
+   {x:72, y:404,t:'三入口宫格', d:'技能互助 / 托管寄售 / 校园生活，等宽 1:1:1，图标在上文字在下，点击整块热区。'},
+   {x:200,y:566,t:'本楼横滑卡', d:'300 米内优先；卡片宽 173，右侧露出下一张 20px 提示可滑动，滚动不吸附。'}
+  ]},
+ {id:'market', no:'02', name:'闲置 · 列表', route:'#/market', group:'A · 浏览与决策',
+  cap:'列表负责"筛"和"扫"，两列网格保证一屏能看到 6 件。',
+  pins:[
+   {x:200,y:144,t:'楼栋筛选', d:'chips 横滑，默认「全部楼栋」；切换后结果数与排序保留，不重置。'},
+   {x:200,y:234,t:'结果数 + 排序', d:'左侧常驻"12 件在售"，右侧四档排序；排序变更只重排不改筛选。'},
+   {x:100,y:330,t:'商品卡 173×224', d:'图 4:3（171×129）+ 标题最多两行 + 价格/时间；整卡可点，图上的心形是独立热区。'}
+  ]},
+ {id:'item', no:'03', name:'商品详情', route:'#/market/a2', group:'A · 浏览与决策',
+  cap:'详情页承担三件事：看清、判断值不值、低成本开口。',
+  pins:[
+   {x:200,y:150,t:'三图画廊', d:'主图 / 细节 / 成色三张，scroll-snap 吸附，右下 1/3 计数；点击进全屏，Esc 关闭。'},
+   {x:200,y:369,t:'价格行', d:'现价 28px 主信息，原价删除线，右侧「可小刀 ¥40」把议价空间前置，减少来回试探。'},
+   {x:200,y:520,t:'卖家卡', d:'实名 + 响应率 + 完成率 + 成交数；右侧「信用」直达信用与评价页。'},
+   {x:200,y:600,t:'同款成交价', d:'近 30 天区间条 + 本件位置标记 + 一句结论，把"贵不贵"这个犹豫点当场解决。'}
+  ]},
+ {id:'chat', no:'04', name:'聊一聊', route:'#/chat/t1', group:'B · 沟通与成交',
+  cap:'沟通页的目标不是聊天，是让两个人尽快约到线下。',
+  pins:[
+   {x:200,y:156,t:'商品上下文条', d:'顶部常驻在聊的那件商品与价格，随时可回详情，避免"在说哪件"的歧义。'},
+   {x:150,y:250,t:'气泡', d:'买家左、卖家右，圆角 16；同一方连续消息合并间距，时间戳每 5 分钟出现一次。'},
+   {x:195,y:415,t:'系统议价条', d:'砍价不混在气泡里，单独一条居中系统消息，金额可点直接回价。'},
+   {x:200,y:769,t:'快捷短语', d:'「在的 / 这个价可以 / 约个时间 / 已预订」四个高频回复，一键发出，降低回复成本。'}
+  ]},
+ {id:'booking', no:'05', name:'预约面交', route:'#/market/a2/booking', group:'B · 沟通与成交',
+  cap:'把"见面"这件事变成三步可执行的动作，而不是一句口头约定。',
+  pins:[
+   {x:200,y:75, t:'三步进度', d:'时段 → 地点 → 预约码；每一步都可回退，进度条常驻顶部。'},
+   {x:100,y:250,t:'时段卡', d:'显示"现在可约 / 卖家在线"实时状态，选中态用品牌色描边 + 浅底。'},
+   {x:200,y:462,t:'地点卡', d:'距离 + 是否有监控 + 是否人流大；推荐顺序按安全与便利，不按距离单排。'},
+   {x:200,y:810,t:'底部操作条', d:'69px 高，主按钮 48px；固定在安全区上方，键盘弹出时上移不遮挡。'}
+  ]},
+ {id:'publish', no:'06', name:'发布', route:'#/publish', group:'C · 发布与寄售',
+  cap:'发布只问四件事：图、标题、价格、在哪；其余全部折叠。',
+  pins:[
+   {x:57, y:111,t:'封面九宫格', d:'首图自动作主图，支持拖拽排序；未传图时给品类示意，避免空框。'},
+   {x:200,y:237,t:'标题字段', d:'必填带星号，右侧实时字数；失焦校验，错误提示贴在字段下方不弹窗。'},
+   {x:200,y:750,t:'发布按钮', d:'底部常驻主按钮；信息不全时置灰但可点，点击定位到第一个缺失字段。'}
+  ]},
+ {id:'consign', no:'07', name:'托管寄售', route:'#/publish/consign', group:'C · 发布与寄售',
+  cap:'核心卖点：卖家什么都不用做。页面要把这句话说清楚，而不是罗列功能。',
+  pins:[
+   {x:200,y:75, t:'四步流程', d:'交寄 → 验货 → 上架 → 结算，与寄售详情页的时间轴节点一一对应。'},
+   {x:200,y:160,t:'交寄点', d:'楼长 / 驿站两种，带营业时间与距离；默认选中离我最近且当天可收的。'},
+   {x:200,y:415,t:'寄售商品', d:'可从在售里选，也可新建；选已有商品时自动带出图片与文案。'},
+   {x:200,y:626,t:'零操作说明', d:'用一段话讲清平台代做验货、拍照、写文案、上架、沟通、发货，最后只等结算。'}
+  ]},
+ {id:'me', no:'08', name:'我的', route:'#/me', group:'D · 我的',
+  cap:'个人页是交易状态的仪表盘，不是设置菜单。',
+  pins:[
+   {x:200,y:120,t:'身份卡', d:'头像 + 昵称 + 实名标 + 学院；右侧信用分做成品按钮，点击进信用与评价。'},
+   {x:200,y:225,t:'四宫格数据', d:'在售 / 寄售中 / 收藏 / 易豆；数字可点，直达对应列表。'},
+   {x:200,y:357,t:'交易入口', d:'我的发布 / 寄售中 / 收藏 / 订单，行高 71，右侧带数量徽标。'}
+  ]},
+ {id:'posts', no:'09', name:'我的发布', route:'#/me/posts', group:'D · 我的',
+  cap:'发布之后的管理动作，全部落在这一页。',
+  pins:[
+   {x:200,y:89, t:'三段状态', d:'在售 / 已售出 / 已下架，段内计数常驻；切换不刷新数据，只过滤。'},
+   {x:200,y:164,t:'数据条', d:'总浏览 / 总收藏 / 待回复；待回复为 0 时弱化显示，避免误导。'},
+   {x:200,y:236,t:'规则提示', d:'擦亮每天 1 次、曝光 +30%，规则写在动作旁边，不用去帮助中心找。'},
+   {x:250,y:369,t:'卡片操作', d:'擦亮 / 编辑 / 转寄售 / 下架四个动作常驻，转寄售会生成交寄单并跳详情。'}
+  ]},
+ {id:'consignDetail', no:'10', name:'寄售详情', route:'#/me/consign/JS120801', group:'D · 我的',
+  cap:'寄售是长流程，用户最想知道"现在到哪一步、钱什么时候到"。',
+  pins:[
+   {x:200,y:117,t:'寄售单卡', d:'商品 + 单号 + 当前阶段 + 到手价；单号可复制，用于线下核验。'},
+   {x:200,y:260,t:'时间轴', d:'五个节点带时间戳，已完成实心、当前高亮、未开始空心；节点文案用动词不用名词。'},
+   {x:200,y:640,t:'验货信息', d:'成色评级 + 验货结论 + 照片入口；评级直接影响定价，必须可见。'},
+   {x:200,y:810,t:'双按钮', d:'预览上架页 / 联系楼长，左右等宽；主按钮是预览，因为那是卖家最想看的。'}
+  ]},
+ {id:'messages', no:'11', name:'消息', route:'#/messages', group:'E · 消息',
+  cap:'消息页同时承担会话列表与通知设置，用分段把两者分开。',
+  pins:[
+   {x:200,y:89, t:'四段筛选', d:'全部 / 未读 / 交易 / 系统；未读数字实时，读完即消失。'},
+   {x:200,y:160,t:'会话行 70px', d:'头像 + 名称 + 时间 + 预览两行截断；未读用红点不用红底，避免整屏发红。'},
+   {x:200,y:507,t:'批量已读', d:'「全部已读」放在未读提示条右侧，同时清掉底部 tab 角标。'},
+   {x:200,y:610,t:'提醒通道', d:'App / 微信 / 短信 / QQ 四个通道，可分别开关，默认只开 App + 微信。'}
+  ]},
+ {id:'fav', no:'12', name:'我的收藏', route:'#/me/fav', group:'D · 我的',
+  cap:'收藏页与列表页同构，换的是数据源不是版式。',
+  pins:[
+   {x:100,y:220,t:'同构卡片', d:'复用闲置页的商品卡组件（173×224），保证两个页面认知一致。'},
+   {x:100,y:330,t:'心形热区', d:'心形只在图上，尺寸 34×34，点击取消收藏并原地移除，不跳页。'}
+  ]}
+];
+
+const TOKENS = {
+  color:[
+    ['品牌主色','#FF5A2C','主按钮 / 选中态 / 关键数字'],
+    ['品牌深','#EF4520','按下态 / 渐变末端'],
+    ['品牌浅底','#FFF3EF','标签底 / 提示条'],
+    ['正文','#101318','标题与价格'],
+    ['正文次级','#4C525C','说明文字'],
+    ['正文弱','#8C939E','时间 / 辅助信息'],
+    ['分割线','#ECEDF1','卡片描边 / 列表分隔'],
+    ['页面底','#F4F5F7','全局背景'],
+    ['成功','#0FA968','在售 / 已完成'],
+    ['星级','#FFB020','评分']
+  ],
+  size:[
+    ['圆角 · 小','10px','标签 / 输入框'],
+    ['圆角 · 常规','14px','卡片 / 按钮 / 图片'],
+    ['圆角 · 大','20px','弹层 / 大卡'],
+    ['顶栏高','54px','含安全区内边距'],
+    ['底栏高','60px','含 5 个 tab'],
+    ['主按钮','48px','全宽主操作'],
+    ['小按钮','36px','卡片内动作'],
+    ['正文行高','1.55','全局'],
+    ['卡片间距','12px','栅格 gutter']
+  ],
+  type:[
+    ['页面标题','17px / 700','顶栏'],
+    ['区块标题','15px / 700','sec-t'],
+    ['正文','14px / 400','默认'],
+    ['次要','13px / 400','说明 / 列表副行'],
+    ['标签','11px / 500','tag / chip'],
+    ['价格 · 大','28px / 800','详情页现价'],
+    ['价格 · 中','19px / 800','卡片价格'],
+    ['数字','tabular-nums','所有金额与计数']
+  ]
+};
+
+const RULES = [
+  ['导航','点击任意 tab 回到该 tab 根页；tab 内跳转保留栈，返回落到上一级'],
+  ['返回','每页有确定性返回目标（不依赖浏览器 history），聊天/预约这类无 tab 页也回得去'],
+  ['筛选','楼栋、排序、分段切换只重排不重置；返回列表时保留筛选与滚动位置'],
+  ['图集','原生 scroll-snap；拖动超过 30% 吸附下一张，点圆点平滑跳转'],
+  ['未读','红点 + tab 角标同源；全部已读后两处同时清除'],
+  ['议价','砍价走系统消息条，金额点一下直接回价，不打断气泡流'],
+  ['擦亮','每 24 小时 1 次，曝光 +30%，按钮点击后进入冷却倒计时'],
+  ['寄售','五阶段：交寄 / 验货 / 上架 / 成交 / 结算；验货不通过原样退回'],
+  ['结算','担保交易，买家确认收货后 T+1 打款；寄售抽成 10%，到手价 = 售价 − 抽成'],
+  ['空态','列表无数据时给品类插画 + 一句可执行文案，不给纯文字"暂无数据"']
+];
+
+const STATES = [
+  ['首页','本楼无在售 → 展示全校推荐','骨架屏 3 张卡','图片失败 → 品类占位块'],
+  ['闲置','筛选无结果 → 提示放宽楼栋','首屏 6 张卡骨架','同上，卡片保留文字信息'],
+  ['详情','已售/下架 → 顶部状态条 + 禁用购买','大图渐进加载','图片失败 → 占位 + 仍可下单'],
+  ['聊天','无会话 → 引导去逛','历史消息分页','发送失败 → 气泡标红可重试'],
+  ['发布','未填完 → 按钮置灰可点并定位','图片上传进度','上传失败 → 单图重试'],
+  ['寄售','无寄售单 → 说明流程 + 去发布','时间轴骨架','节点拉取失败 → 显示最近已知阶段'],
+  ['我的','新用户 → 引导实名与首单','统计数字滚动','—']
+];
+
+const NOTES = [
+  ['为什么首页第一行是位置','二手交易的决策 70% 由"能不能当面拿"决定。把楼栋和距离放在最上面，比放昵称和积分更能促成点击。'],
+  ['为什么详情页要放同款成交价','买家的犹豫不是"喜不喜欢"，是"这个价贵不贵"。给区间和结论，等于替他把比价做完。'],
+  ['为什么寄售要写"你不需要做任何事"','寄售的卖点是省事，不是功能多。文案直接讲结果，流程和节点放在下面作为证据。'],
+  ['为什么聊天页有快捷短语','校园场景的对话高度重复（还在吗 / 能便宜吗 / 什么时候见）。一键发送把回复成本压到一次点击。'],
+  ['为什么用底部操作条而不是页面内按钮','拇指热区在屏幕下 1/3；主操作固定在底部，滚动再长也不用回头找按钮。']
+];
+
+/* ================= 状态 ================= */
+const KEY = 'campus_spec_cmts_v1';
+let cmts = [];
+try{ cmts = JSON.parse(localStorage.getItem(KEY) || '[]'); }catch(e){ cmts = []; }
+let scale = 0.62, mode = 'note';
+const saveCmts = () => localStorage.setItem(KEY, JSON.stringify(cmts));
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ================= 渲染 ================= */
+function screenHTML(s, idx){
+  const pins = s.pins.map((p,i)=>`<button class="pin" data-sc="${s.id}" data-i="${i}"
+      style="left:calc(var(--s) * ${p.x}px);top:calc(var(--s) * ${p.y}px)"
+      aria-label="标注 ${i+1} ${esc(p.t)}">${i+1}</button>`).join('');
+  return `<article class="art" id="art-${s.id}">
+    <div class="art-hd"><b>${s.no}</b><span>${esc(s.name)}</span>
+      <a href="index.html${s.route}" target="_blank" rel="noopener">打开原型 ›</a></div>
+    <div class="frame" data-sc="${s.id}">
+      <div class="sc"><iframe src="index.html${s.route}" title="${esc(s.name)}" loading="lazy"></iframe></div>
+      <div class="pins">${pins}</div>
+      <div class="mask" data-sc="${s.id}"></div>
+    </div>
+    <p class="cap">${esc(s.cap)}</p>
+  </article>`;
+}
+
+function render(){
+  const groups = [];
+  SCREENS.forEach(s => { if(!groups.find(g=>g.k===s.group)) groups.push({k:s.group, items:[]}); groups.find(g=>g.k===s.group).items.push(s); });
+  $('#canvas').innerHTML = groups.map(g=>`<div class="grp"><h2>${esc(g.k)}<span>${g.items.length} 屏</span></h2>
+    <div class="row">${g.items.map(screenHTML).join('')}</div></div>`).join('');
+  $('#rail').innerHTML = `<h4>页面</h4>` + SCREENS.map(s=>
+      `<a class="item" href="#art-${s.id}"><b>${s.no}</b>${esc(s.name)}<span class="cnt" data-cnt="${s.id}" hidden></span></a>`).join('')
+    + `<h4>规范</h4>
+       <a class="item" href="#spec-color">设计令牌</a>
+       <a class="item" href="#spec-rule">交互规则</a>
+       <a class="item" href="#spec-state">状态矩阵</a>
+       <a class="item" href="#spec-note">设计说明</a>
+       <a class="item" href="#spec-cmt">评审意见 <span class="cnt" id="cmtTotal">0</span></a>`;
+  renderMarks();
+}
+
+function renderMarks(){
+  document.querySelectorAll('.cm').forEach(n=>n.remove());
+  cmts.forEach((c,i)=>{
+    const f = document.querySelector(`.frame[data-sc="${c.sc}"] .pins`);
+    if(!f) return;
+    f.insertAdjacentHTML('beforeend',
+      `<button class="cm ${c.res?'res':''}" data-cm="${i}" title="${esc(c.who)}：${esc(c.text.slice(0,20))}"
+        style="left:calc(var(--s) * ${c.x}px);top:calc(var(--s) * ${c.y}px)">${i+1}</button>`);
+  });
+  SCREENS.forEach(s=>{
+    const n = cmts.filter(c=>c.sc===s.id).length;
+    const el = document.querySelector(`[data-cnt="${s.id}"]`);
+    if(el){ el.hidden = !n; el.textContent = n; }
+  });
+  $('#cmtTotal').textContent = cmts.length;
+  const box = $('#cmtList');
+  if(box) box.innerHTML = cmts.length ? cmts.map((c,i)=>`<div class="cmt">
+      <div style="flex:1">
+        <div><span class="who">${esc(c.who)}</span> <span class="meta">${esc(name(c.sc))} · ${esc(c.at)} · (${Math.round(c.x)}, ${Math.round(c.y)})</span></div>
+        <div class="body">${esc(c.text)}</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:4px">
+        <button data-res="${i}">${c.res?'reopen':'resolve'}</button>
+        <button data-del="${i}">del</button>
+      </div></div>`).join('') : '<div class="empty">还没有意见。切到「评论」模式，在任意屏幕的任意位置点一下就能留。</div>';
+}
+
+const name = id => (SCREENS.find(s=>s.id===id)||{}).name || id;
+
+function renderPanel(){
+  $('#panel').innerHTML = `
+  <div class="card" id="spec-color"><h3>设计令牌 · 色彩</h3><div class="tok">
+    ${TOKENS.color.map(([n,h,u])=>`<div class="sw"><i style="background:${h}"></i><div><b>${n}</b>${h} · ${u}</div></div>`).join('')}
+  </div></div>
+  <div class="card"><h3>尺寸与圆角</h3>
+    ${TOKENS.size.map(([k,v,u])=>`<div class="kv"><b>${k}</b><span>${v} — ${u}</span></div>`).join('')}
+  </div>
+  <div class="card"><h3>字体阶梯</h3>
+    ${TOKENS.type.map(([k,v,u])=>`<div class="kv"><b>${k}</b><span>${v} — ${u}</span></div>`).join('')}
+  </div>
+  <div class="card" id="spec-rule"><h3>交互规则</h3>
+    <table><thead><tr><th style="width:96px">场景</th><th>规则</th></tr></thead><tbody>
+    ${RULES.map(([k,v])=>`<tr><td>${k}</td><td>${v}</td></tr>`).join('')}</tbody></table>
+  </div>
+  <div class="card" id="spec-state"><h3>状态矩阵</h3>
+    <table><thead><tr><th>页面</th><th>空态</th><th>加载</th><th>异常</th></tr></thead><tbody>
+    ${STATES.map(r=>`<tr>${r.map((c,i)=>`<td${i===0?' style="color:#fff"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>
+  </div>
+  <div class="card" id="spec-note"><h3>设计说明</h3>
+    ${NOTES.map(([k,v])=>`<div class="kv"><b style="width:180px">${k}</b><span>${v}</span></div>`).join('')}
+  </div>
+  <div class="card" id="spec-cmt"><h3>评审意见 <span style="color:#6C757F;font-weight:400;font-size:12px">（本地保存，可导出）</span></h3>
+    <div class="hint" style="margin-bottom:8px">点画布上的「评论」模式 → 在页面任意位置点击 → 写下意见。导出后是 Markdown，可直接贴进飞书/Notion/PR。</div>
+    <div id="cmtList"></div>
+  </div>`;
+  renderMarks();
+}
+
+/* ================= 交互 ================= */
+function setMode(m){
+  mode = m; document.body.className = 'mode-' + m;
+  document.querySelectorAll('#modes button').forEach(b=>b.classList.toggle('on', b.dataset.mode===m));
+  closePop(); closeForm();
+}
+function closePop(){ $('#pop').classList.remove('on'); document.querySelectorAll('.pin.on').forEach(p=>p.classList.remove('on')); }
+function closeForm(){ $('#cform').classList.remove('on'); }
+
+function openPop(btn){
+  const s = SCREENS.find(x=>x.id===btn.dataset.sc);
+  const p = s.pins[+btn.dataset.i];
+  const r = btn.getBoundingClientRect();
+  const pop = $('#pop');
+  pop.innerHTML = `<b><i>${+btn.dataset.i+1}</i>${esc(p.t)}</b><p>${esc(p.d)}</p>`;
+  pop.classList.add('on');
+  const w = 272;
+  let left = r.right + 12, top = r.top - 10;
+  if(left + w > innerWidth - 12) left = r.left - w - 12;
+  if(left < 250) left = 250;
+  if(top + pop.offsetHeight > innerHeight - 12) top = innerHeight - pop.offsetHeight - 12;
+  pop.style.left = left + 'px'; pop.style.top = Math.max(64, top) + 'px';
+  document.querySelectorAll('.pin').forEach(p2=>p2.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+document.addEventListener('click', e=>{
+  const pin = e.target.closest('.pin');
+  if(pin){ openPop(pin); return; }
+  const mk = e.target.closest('.cm');
+  if(mk){
+    const c = cmts[+mk.dataset.cm];
+    const pop = $('#pop');
+    pop.innerHTML = `<b>${esc(c.who)}<span style="color:#6C757F;font-weight:400;font-size:11.5px"> · ${esc(c.at)}</span></b><p>${esc(c.text)}</p>`;
+    pop.classList.add('on');
+    const r = mk.getBoundingClientRect();
+    pop.style.left = Math.min(innerWidth-290, r.right+12) + 'px';
+    pop.style.top = Math.min(innerHeight-140, r.top) + 'px';
+    return;
+  }
+  if(!e.target.closest('#pop')) closePop();
+
+  const res = e.target.closest('[data-res]'); if(res){ cmts[+res.dataset.res].res = !cmts[+res.dataset.res].res; saveCmts(); renderMarks(); return; }
+  const del = e.target.closest('[data-del]'); if(del){ cmts.splice(+del.dataset.del,1); saveCmts(); renderMarks(); return; }
+});
+
+/* 覆盖层：评论 / 检查 */
+let pending = null;
+document.addEventListener('click', e=>{
+  const mask = e.target.closest('.mask');
+  if(!mask) return;
+  const frame = mask.closest('.frame');
+  const sc = frame.dataset.sc;
+  const r = mask.getBoundingClientRect();
+  const x = (e.clientX - r.left) / scale, y = (e.clientY - r.top) / scale;
+
+  if(mode === 'comment'){
+    pending = {sc, x, y};
+    const cf = $('#cform');
+    cf.classList.add('on');
+    cf.style.left = Math.min(innerWidth-300, e.clientX+14) + 'px';
+    cf.style.top = Math.min(innerHeight-190, e.clientY-10) + 'px';
+    $('#ctext').value = ''; $('#ctext').focus();
+    return;
+  }
+  if(mode === 'inspect'){
+    const ifr = frame.querySelector('iframe');
+    let info = null;
+    try{
+      const doc = ifr.contentDocument;
+      const el = doc && doc.elementFromPoint(x, y);
+      if(el){
+        const b = el.getBoundingClientRect(), cs = getComputedStyle(el);
+        info = {
+          cls: (el.className||'').toString().trim().split(/\s+/).slice(0,3).join(' .') || el.tagName.toLowerCase(),
+          w: Math.round(b.width), h: Math.round(b.height),
+          x: Math.round(b.left), y: Math.round(b.top + (doc.scrollingElement?.scrollTop||0)),
+          fs: cs.fontSize, fw: cs.fontWeight, lh: cs.lineHeight,
+          color: cs.color, bg: cs.backgroundColor, radius: cs.borderRadius, pad: cs.padding
+        };
+      }
+    }catch(err){ info = null; }
+    const pop = $('#pop');
+    pop.innerHTML = info
+      ? `<b>.${esc(info.cls)}</b><p>
+         ${info.w} × ${info.h} px　位置 (${info.x}, ${info.y})<br>
+         字号 ${info.fs} / ${info.fw}　行高 ${info.lh}<br>
+         字色 ${esc(info.color)}<br>底色 ${esc(info.bg)}<br>
+         圆角 ${esc(info.radius)}　内边距 ${esc(info.pad)}</p>`
+      : `<b>读不到元素</b><p>用 file:// 直接打开时浏览器禁止跨文档读取。把本页和 index.html 放到 http（本地服务或 GitHub Pages）下即可检查。</p>`;
+    pop.classList.add('on');
+    pop.style.left = Math.min(innerWidth-290, e.clientX+14) + 'px';
+    pop.style.top = Math.min(innerHeight-200, e.clientY) + 'px';
+  }
+}, true);
+
+$('#csave').onclick = ()=>{
+  if(!pending) return;
+  const text = $('#ctext').value.trim();
+  if(!text) return;
+  cmts.push({sc:pending.sc, x:pending.x, y:pending.y, text, who:$('#cwho').value.trim()||ME, at:stamp(), res:false});
+  saveCmts(); renderMarks(); closeForm();
+};
+$('#ccancel').onclick = closeForm;
+
+function stamp(){
+  const d = new Date(), p = n => String(n).padStart(2,'0');
+  return `${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+/* 缩放 */
+document.querySelectorAll('.zoom button').forEach(b=>{
+  b.onclick = ()=>{
+    const step = b.dataset.z === '+' ? 0.12 : -0.12;
+    scale = Math.min(1.2, Math.max(0.38, +(scale + step).toFixed(2)));
+    document.documentElement.style.setProperty('--s', scale);
+    $('#zv').textContent = Math.round(scale*100) + '%';
+  };
+});
+document.querySelectorAll('#modes button').forEach(b=> b.onclick = ()=> setMode(b.dataset.mode));
+
+/* 侧栏锚点：规范跳到面板 */
+document.addEventListener('click', e=>{
+  const a = e.target.closest('a.item');
+  if(!a) return;
+  const href = a.getAttribute('href');
+  if(href && href.startsWith('#spec-')){
+    e.preventDefault();
+    $('#canvas').hidden = true; $('#panel').hidden = false; renderPanel();
+    document.querySelectorAll('#rail a.item').forEach(x=>x.classList.remove('on')); a.classList.add('on');
+    const t = document.getElementById(href.slice(1));
+    if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+  }else if(href && href.startsWith('#art-')){
+    e.preventDefault();
+    $('#canvas').hidden = false; $('#panel').hidden = true;
+    document.querySelectorAll('#rail a.item').forEach(x=>x.classList.remove('on')); a.classList.add('on');
+    const t = document.getElementById(href.slice(1));
+    if(t) t.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+});
+
+/* 导出 */
+$('#btnExport').onclick = async ()=>{
+  const md = ['# 校园易栈 · 设计评审意见','',`导出时间：${stamp()}　共 ${cmts.length} 条`,'']
+    .concat(SCREENS.filter(s=>cmts.some(c=>c.sc===s.id)).map(s=>{
+      const rows = cmts.filter(c=>c.sc===s.id).map((c,i)=>
+        `- **${c.who}** · ${c.at} · (${Math.round(c.x)}, ${Math.round(c.y)})${c.res?' · 已解决':''}\n  ${c.text}`);
+      return `## ${s.no} ${s.name}（${s.route}）\n${rows.join('\n')}\n`;
+    })).join('\n');
+  try{ await navigator.clipboard.writeText(md); }catch(e){}
+  const blob = new Blob([md], {type:'text/markdown'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = '校园易栈-评审意见.md'; a.click();
+  const btn = $('#btnExport'); const old = btn.textContent;
+  btn.textContent = '已导出'; setTimeout(()=>btn.textContent = old, 1400);
+};
+
+render(); renderPanel();
+</script>
+</body>
+</html>
