@@ -1144,6 +1144,9 @@ main.noflow{overflow:hidden}
 .hero .info .pin{min-height:30px;padding:0 11px}
 .place .pm{padding:8px 10px;margin:-8px -6px -8px 0;border-radius:9px}
 .place .pm:active{background:var(--brand-w)}
+/* 首屏以下的模块跳过渲染，滚动到视口再算，降低首屏负担 */
+#view > .sec, #view > .assure, #view > .cbanner, #view > .endline{content-visibility:auto;
+  contain-intrinsic-size:auto 320px}
 </style>
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 </head>
